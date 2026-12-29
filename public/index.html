@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Auto DM</title>
+<link rel="stylesheet" href="/panel.css">
+<script src="/panel.js" defer></script>
+</head>
+<body>
+<main id="layar-masuk" hidden>
+  <form id="form-masuk" class="kotak sempit">
+    <h1>Auto DM</h1>
+    <p class="redup">Panel ini hanya untuk pemilik akun.</p>
+    <label>Sandi <input type="password" name="sandi" autocomplete="current-password" required></label>
+    <p class="galat" role="alert"></p>
+    <button class="utama">Masuk</button>
+    <a class="redup kecil" href="/privasi">Kebijakan privasi</a>
+  </form>
+</main>
+
+<div id="layar-panel" hidden>
+  <header>
+    <div><strong>Auto DM</strong> <span id="akun" class="redup"></span></div>
+    <button id="saklar" role="switch" aria-checked="false"><i></i><span>Mati</span></button>
+    <button id="keluar" class="polos">Keluar</button>
+  </header>
+  <nav>
+    <button data-tab="aturan" class="pilih">Aturan</button>
+    <button data-tab="catatan">Catatan</button>
+    <button data-tab="sambungan">Sambungan</button>
+  </nav>
+  <main>
+    <p id="peringatan" class="peringatan" role="status" hidden></p>
+
+    <section id="tab-aturan">
+      <div class="judul"><h2>Aturan</h2><button id="tambah" class="utama">Buat aturan</button></div>
+      <div id="daftar-aturan"></div>
+    </section>
+
+    <section id="tab-catatan" hidden>
+      <div class="judul"><h2>Catatan pengiriman</h2><button id="segarkan">Muat ulang</button></div>
+      <p id="ringkas" class="redup"></p>
+      <div id="daftar-catatan"></div>
+    </section>
+
+    <section id="tab-sambungan" hidden>
+      <h2>Sambungan Instagram</h2>
+      <dl id="keadaan"></dl>
+      <div class="baris">
+        <button id="uji-token">Uji token</button>
+        <button id="sambung-webhook">Aktifkan kabar untuk akun ini</button>
+      </div>
+      <p class="redup kecil">Alamat webhook untuk ditempel di Meta: <code id="alamat-webhook"></code></p>
+      <h2>Hapus data seseorang</h2>
+      <p class="redup kecil">Dipakai kalau ada orang yang meminta datanya dihapus.</p>
+      <form id="form-hapus" class="baris"><input name="username" aria-label="Nama pengguna Instagram" placeholder="@namapengguna" required><button>Hapus data</button></form>
+    </section>
+  </main>
+</div>
+
+<dialog id="dialog">
+  <form id="form-aturan">
+    <h2></h2>
+    <label>Nama aturan <input name="nama" maxlength="80" required placeholder="Contoh: E-book gratis"></label>
+    <label>Berlaku untuk <select name="media_id"><option value="">Semua post dan Reels</option></select></label>
+    <label>Kata kunci <input name="kata_kunci" required placeholder="link, mau, ebook">
+      <small>Pisahkan dengan koma. Huruf besar kecil tidak berpengaruh.</small></label>
+    <label>DM pertama <textarea name="teks_dm" rows="3" required></textarea>
+      <small>Terkirim begitu orang berkomentar. Ajak mereka membalas, karena link baru bisa dikirim sesudah ada balasan.</small></label>
+    <label class="centang"><input type="checkbox" name="wajib_follow"> Wajib follow sebelum dapat link</label>
+    <label>Teks minta follow <textarea name="teks_follow" rows="3"></textarea></label>
+    <label>Teks pengantar link <textarea name="teks_link" rows="2"></textarea></label>
+    <label>Link <input name="link" type="url" required placeholder="https://"></label>
+    <label>Balasan komentar (opsional) <input name="balasan_publik" maxlength="300" placeholder="Sudah saya kirim, cek DM ya">
+      <small>Tampil di bawah komentar orangnya. Kosongkan kalau tidak perlu.</small></label>
+    <label class="centang"><input type="checkbox" name="aktif"> Aturan aktif</label>
+    <p class="galat" role="alert"></p>
+    <div class="baris kanan"><button type="button" id="batal">Batal</button><button class="utama">Simpan aturan</button></div>
+  </form>
+</dialog>
+<div id="kabar" role="status" hidden></div>
+</body>
+</html>
